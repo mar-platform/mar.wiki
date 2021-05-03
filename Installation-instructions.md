@@ -117,13 +117,6 @@ To execute the backend of the web service, execute `Main` in `mar.restservice`. 
 Main --port 8080 --debug --config  /home/jesus/projects/mde-ml/MAR/configuration/dist/config.json 
 ```
 
-If you want to actually run deploy the server, run:
-```
-./bin/deploy/run-webserver.sh
-```
-This includes the user interface files, which you need you compile before (see below).
-
-
 ## User interface
 
 The user interface is SPA applications built with Svelte. To run it in development mode:
@@ -136,10 +129,16 @@ IS_TEST="'default'" npm run dev
 Go to `http://localhost:5000/` to test.
 
 ### Production
+If you want to actually run deploy the server, you have to run the following commands. 
 
 ```
+# Generate all the HTML and JS stuff from svelte
+cd mar-svelte
 npm run build
+cd ...
+
 # As root (to use port 80)
-java -Djava.awt.headless=true -jar ./mar-restservice/target/mar.restservice-1.0-SNAPSHOT-jar-with-dependencies.jar -c configuration/dist/config.json -p 80
+./bin/deploy/run-webserver.sh
+```
 ```
 
