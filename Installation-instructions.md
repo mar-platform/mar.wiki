@@ -54,11 +54,19 @@ export ANALYSIS_TARGET=/home/jesus/projects/mde-ml/mar/.output
 ## Configuration files
 
 Several processes like the analysers, indexers and the web server are configured by a common
-configuration file. The main file is available at `configuration/dist/config.json`.
+configuration file. The main file is available at `configuration/dist/config.json`. This file
+refers to the artifacts indexed by web version of MAR. If you want to use MAR with your own
+artifacts, create a custom configuration file.
 
 ## Analysis
 
-TODO:
+Given a set of models which you want to index, the first step is to analyse them and create and
+intermediate database with the analysis results. This database is stored in the `$ANALYSIS_TARGET`.
+
+For instance, to analyse all ecore files using the default datasets use:
+```
+./scripts/indexing/analyse.sh configuration/dist/config.json ecore
+```
 
 ## Indexing
 
