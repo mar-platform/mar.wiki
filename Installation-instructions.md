@@ -68,6 +68,40 @@ For instance, to analyse all ecore files using the default datasets use:
 ./scripts/indexing/analyse.sh configuration/dist/config.json ecore
 ```
 
+## Installing and running docker
+
+The indexing and query processes depends on HBase, which is configured and installed using Docker.
+
+To install docker:
+
+```
+# Add docker to the managed repositories
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+sudo apt-get update
+
+# Install docker-ce
+sudo apt-get install docker-ce
+
+# Check Docker is running
+sudo systemctl status docker
+
+# Docker compose -- https://docs.docker.com/compose/install/
+sudo curl -L "https://github.com/docker/compose/releases/download/1.25.5/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+
+```
+
+To run the docker instance (and leave it running until killed explicitly with CTRL+C):
+```
+sudo docker-compose up
+```
+
+To enable the communication of the Java APIs with the HBase process running inside docker, we need to map the docker/hbase internal ports, so run (in a separate terminal):
+```
+sudo scripts/update-hosts.sh
+```
+
+
 ## Indexing
 
 The indexing scripts are located in `scripting/indexing`. To index a single repository do:
