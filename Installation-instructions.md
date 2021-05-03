@@ -27,6 +27,9 @@ bin/install-deps.sh
 To compile:
 ```
 mvn package
+
+# Or do it without tests:
+mvn -Dmaven.test.skip=true package
 ```
 
 ## Environment variables
