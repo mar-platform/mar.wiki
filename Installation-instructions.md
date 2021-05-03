@@ -16,6 +16,25 @@ sudo apt-get install npm
 sudo apt-get install graphviz
 ```
 
+To install docker:
+
+```
+# Add docker to the managed repositories
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+sudo apt-get update
+
+# Install docker-ce
+sudo apt-get install docker-ce
+
+# Check Docker is running
+sudo systemctl status docker
+
+# Docker compose -- https://docs.docker.com/compose/install/
+sudo curl -L "https://github.com/docker/compose/releases/download/1.25.5/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+
+```
+
 ## Compile
 
 Before compiling it is necessary to download external files and install external jars in the local Maven repository. So, execute:
@@ -68,28 +87,9 @@ For instance, to analyse all ecore files using the default datasets use:
 ./scripts/indexing/analyse.sh configuration/dist/config.json ecore
 ```
 
-## Installing and running docker
+## Running docker
 
 The indexing and query processes depends on HBase, which is configured and installed using Docker.
-
-To install docker:
-
-```
-# Add docker to the managed repositories
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-sudo apt-get update
-
-# Install docker-ce
-sudo apt-get install docker-ce
-
-# Check Docker is running
-sudo systemctl status docker
-
-# Docker compose -- https://docs.docker.com/compose/install/
-sudo curl -L "https://github.com/docker/compose/releases/download/1.25.5/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-sudo chmod +x /usr/local/bin/docker-compose
-
-```
 
 To run the docker instance (and leave it running until killed explicitly with CTRL+C):
 ```
@@ -104,9 +104,20 @@ sudo scripts/update-hosts.sh
 
 ## Indexing
 
-The indexing scripts are located in `scripting/indexing`. To index models of e.g., ecore type:
+The indexing scripts are located in `scripting/indexing`. There are two different indexes:
+
+ * HBase index. This is for example-based queries.
+ * Lucene index. This is for keyword-based queries.
+
+
+To index models in HBase for e.g., the ecore model type:
 ```
 $REPO_MAR/scripts/indexing/index-spark.sh "$REPO_MAR/configuration/dist/config.json" ecore
+```
+
+To index models in Lucene:
+```
+$REPO_MAR/scripts/indexing/index-lucene.sh "$REPO_MAR/configuration/dist/config.json" ecore
 ```
 
 ## Web service
