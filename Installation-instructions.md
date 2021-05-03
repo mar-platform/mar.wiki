@@ -104,9 +104,9 @@ sudo scripts/update-hosts.sh
 
 ## Indexing
 
-The indexing scripts are located in `scripting/indexing`. To index a single repository do:
+The indexing scripts are located in `scripting/indexing`. To index models of e.g., ecore type:
 ```
-$REPO_MAR/scripts/indexing/index-spark.sh "$REPO_MAR/configuration/dist/config.json" repo-ecore-all
+$REPO_MAR/scripts/indexing/index-spark.sh "$REPO_MAR/configuration/dist/config.json" ecore
 ```
 
 ## Web service
