@@ -134,6 +134,27 @@ To index models in Lucene:
 $REPO_MAR/scripts/indexing/index-lucene.sh "$REPO_MAR/configuration/dist/config.json" ecore
 ```
 
+## Incremental indexing
+
+To perform the incremental indexing, you have to do:
+```
+$REPO_MAR/scripts/indexing/index-spark-incremental.sh "$REPO_MAR/configuration/dist/config.json" ecore repo-ecore-all full
+```
+By doing this, a new inverted index for ecore will be created and the repo-ecore-all will be indexed. Now we can add more models to the inverted index doing this:
+```
+$REPO_MAR/scripts/indexing/index-spark-incremental.sh "$REPO_MAR/configuration/dist/config.json" ecore repo-genmymodel-ecore incremental
+```
+This command will add the repository repo-genmymodel-ecore to the ecore inverted index. Now we will add the models of AtlanMod:
+```
+$REPO_MAR/scripts/indexing/index-spark-incremental.sh "$REPO_MAR/configuration/dist/config.json" ecore repo-atlanmod-ecore incremental
+```
+You can repeat this process with two more repositories before a _merge_ process:
+```
+$REPO_MAR/scripts/indexing/index-spark-merge.sh "$REPO_MAR/configuration/dist/config.json" ecore
+```
+
+
+
 ## Web service
 
 To execute the backend of the web service, execute `Main` in `mar.restservice`. You can do this directly from your IDE for development purposes:
