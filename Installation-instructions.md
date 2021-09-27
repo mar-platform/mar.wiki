@@ -150,7 +150,7 @@ $REPO_MAR/scripts/indexing/index-spark-incremental.sh "$REPO_MAR/configuration/d
 ```
 You can repeat this process with two more repositories before a _merge_ process:
 ```
-$REPO_MAR/scripts/indexing/index-spark-merge.sh "$REPO_MAR/configuration/dist/config.json" ecore
+$REPO_MAR/scripts/indexing/index-spark-merge.sh ecore
 ```
 
 
