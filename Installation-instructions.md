@@ -35,6 +35,29 @@ sudo chmod +x /usr/local/bin/docker-compose
 
 ```
 
+
+## Environment variables
+The system assumes the existence of several environment variables.
+It is recommended to put them in `~/.bashrc`.
+
+Example:
+```
+# Installation of Spark 3.x
+export SPARK_BIN=/home/jesus/usr/spark-3.0.1/bin
+
+# Location of the source code
+export REPO_MAR=/home/jesus/projects/mar
+
+# This is the folder where you put the crawled models
+export REPO_ROOT=/home/jesus/projects/mde-ml/mde-datasets
+
+# Location for the files generated in the indexing phase 
+export INDEX_TARGET=/home/jesus/projects/mde-ml/mar/.output
+
+# Location for the analysis files
+export ANALYSIS_TARGET=/home/jesus/projects/mde-ml/mar/.output
+```
+
 ## Compile
 
 Before compiling it is necessary to download external files and install external jars in the local Maven repository. So, execute:
@@ -49,25 +72,6 @@ mvn package
 
 # Or do it without tests:
 mvn -Dmaven.test.skip=true package
-```
-
-## Environment variables
-The system assumes the existence of several environment variables.
-It is recommended to put them in `~/.bashrc`.
-
-Example:
-```
-export SPARK_BIN=/home/jesus/usr/spark-3.0.1/bin
-
-export REPO_MAR=/home/jesus/projects/mar
-# This is the folder where you put the crawled models
-export REPO_ROOT=/home/jesus/projects/mde-ml/mde-datasets
-
-# Location for the files generated in the indexing phase 
-export INDEX_TARGET=/home/jesus/projects/mde-ml/mar/.output
-
-# Location for the analysis files
-export ANALYSIS_TARGET=/home/jesus/projects/mde-ml/mar/.output
 ```
 
 ## Configuration files
