@@ -162,6 +162,8 @@ To execute the backend of the web service, execute `Main` in `mar.restservice`. 
 ```
 Main --port 8080 --debug --config  /home/jesus/projects/mde-ml/MAR/configuration/dist/config.json 
 ```
+**Note:** if you use Eclipse or another IDE, before running it you have to declare the environment variables.
+
 
 ## User interface
 
@@ -181,7 +183,7 @@ If you want to actually run deploy the server, you have to run the following com
 # Generate all the HTML and JS stuff from svelte
 cd mar-svelte
 npm run build
-cd ...
+cd ..
 
 # As root (to use port 80)
 ./bin/deploy/run-webserver.sh
