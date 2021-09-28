@@ -34,6 +34,7 @@ sudo curl -L "https://github.com/docker/compose/releases/download/1.25.5/docker-
 sudo chmod +x /usr/local/bin/docker-compose
 
 ```
+You can also follow the instructions of the [Docker main page](https://docs.docker.com/engine/install/ubuntu/) and of the [Docker compose](https://docs.docker.com/compose/install/).
 
 
 ## Environment variables
@@ -57,6 +58,7 @@ export INDEX_TARGET=/home/jesus/projects/mde-ml/mar/.output
 # Location for the analysis files
 export ANALYSIS_TARGET=/home/jesus/projects/mde-ml/mar/.output
 ```
+**Note:** the folder `REPO_ROOT` should contain a folder called `download` with the datasets/repositories downloaded from [MAR](http://mar-search.org/) (for instance, `repo-ecore-all`, `repo-atlanmod-ecore`, etc).
 
 ## Compile
 
@@ -148,11 +150,10 @@ This command will add the repository repo-genmymodel-ecore to the ecore inverted
 ```
 $REPO_MAR/scripts/indexing/index-spark-incremental.sh "$REPO_MAR/configuration/dist/config.json" ecore repo-atlanmod-ecore incremental
 ```
-You can repeat this process with two more repositories before a _merge_ process:
+You can repeat this process with two more repositories before a _merge_ process (this is so becuase the `max_version` of the index is set to 5):
 ```
 $REPO_MAR/scripts/indexing/index-spark-merge.sh ecore
 ```
-
 
 
 ## Web service
