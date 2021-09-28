@@ -58,7 +58,7 @@ export INDEX_TARGET=/home/jesus/projects/mde-ml/mar/.output
 # Location for the analysis files
 export ANALYSIS_TARGET=/home/jesus/projects/mde-ml/mar/.output
 ```
-**Note:** the folder `REPO_ROOT` should contain a folder called `download` with the datasets/repositories downloaded from [MAR](http://mar-search.org/) (for instance, `repo-ecore-all`, `repo-atlanmod-ecore`, etc).
+**Note:** the folder `REPO_ROOT` should contain a folder called `download` with the datasets/repositories downloaded from [MAR](http://155.54.205.39/status) (for instance, `repo-ecore-all`, `repo-atlanmod-ecore`, etc).
 
 ## Compile
 
