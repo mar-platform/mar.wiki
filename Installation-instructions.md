@@ -34,7 +34,7 @@ sudo curl -L "https://github.com/docker/compose/releases/download/1.25.5/docker-
 sudo chmod +x /usr/local/bin/docker-compose
 
 ```
-You can also follow the instructions of the [Docker main page](https://docs.docker.com/engine/install/ubuntu/) and of the [Docker compose](https://docs.docker.com/compose/install/).
+Instead, you can follow the instructions of the [Docker main page](https://docs.docker.com/engine/install/ubuntu/) and of the [Docker compose](https://docs.docker.com/compose/install/).
 
 
 ## Environment variables
