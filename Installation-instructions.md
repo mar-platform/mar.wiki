@@ -101,7 +101,7 @@ To infer the meta-data you need to first launch a python web server that loads t
 ```
 java -jar $REPO_MAR/mar-ml/target/mar-ml-1.0-SNAPSHOT-jar-with-dependencies.jar -t ecore configuration/dist/config.json 
 ```
-
+You can skip this step.
 
 ## Running docker
 
