@@ -138,6 +138,8 @@ $REPO_MAR/scripts/indexing/index-lucene.sh "$REPO_MAR/configuration/dist/config.
 
 ## Incremental indexing
 
+This step is optional (i.e., it is possible to use the batch mode if you already have all the models) and should be used only if you retrieve models incrementally and don't want to delete the index and re-index everything.
+
 To perform the incremental indexing, you have to do:
 ```
 $REPO_MAR/scripts/indexing/index-spark-incremental.sh "$REPO_MAR/configuration/dist/config.json" ecore repo-ecore-all full
